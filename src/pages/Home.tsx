@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { RiserArt } from '@/components/brand/RiserArt'
 import { ReadingTimeSelect } from '@/components/editor/ReadingTimeSelect'
 import { UnlockForm } from '@/components/editor/UnlockForm'
 import { useStartRoom } from '@/hooks/useStartRoom'
@@ -37,9 +38,12 @@ export function Home() {
 
   return (
     <div className="home">
-      <h1 className="logo">
-        <span>Quiz</span> Melhores do Ano
-      </h1>
+      <header className="hero">
+        <RiserArt />
+        <p className="kicker">ANFLEX AWARDS</p>
+        <h1 className="logo">Quiz Melhores do Ano</h1>
+        <p className="spec-line">DOC. QZ-2026 · REV. A · ENGENHARIA SUBMARINA</p>
+      </header>
       <div className="home-cards">
         <form className="card" onSubmit={join}>
           <h2>Vou jogar</h2>

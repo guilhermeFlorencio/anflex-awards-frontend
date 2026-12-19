@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { BrandMark } from '@/components/brand/BrandMark'
 import { storage } from '@/lib/api'
 import { HostControls } from '@/components/host/HostControls'
 import { HostStage } from '@/components/host/HostStage'
@@ -46,6 +47,7 @@ export function HostPage() {
   return (
     <div className="host" onClick={audioOk ? undefined : enableAudio}>
       <header className="host-top">
+        <BrandMark />
         <div className="pill code-pill">
           Sala <b>{state.code}</b>
         </div>

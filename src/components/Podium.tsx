@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import type { RankEntry, Stat } from '@/types'
 
-const CONFETTI_COLORS = ['#FFD23F', '#EE4266', '#3BCEAC', '#540D6E', '#2F80ED', '#F58231']
+const CONFETTI_COLORS = ['#FFC93C', '#36C9FF', '#FFFFFF', '#1E7BFF', '#7FE3FF', '#FF8A3D']
 
 function Confetti() {
   const pieces = Array.from({ length: 70 }, (_, i) => i)
