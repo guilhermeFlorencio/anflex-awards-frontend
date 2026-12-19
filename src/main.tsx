@@ -1,0 +1,20 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Home } from '@/pages/Home'
+import { HostPage } from '@/pages/HostPage'
+import { PlayerPage } from '@/pages/PlayerPage'
+import '@/index.css'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/apresentador/:code" element={<HostPage />} />
+        <Route path="/jogar/:code" element={<PlayerPage />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>,
+)
