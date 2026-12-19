@@ -19,12 +19,12 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_read_timeout 1h;
         proxy_send_timeout 1h;
+        client_max_body_size 6m;
     }
 
-    # Imagens das perguntas
+    # Imagens das perguntas (o backend define o cache)
     location /media/ {
         proxy_pass ${API_URL};
-        expires 1h;
     }
 
     # Arquivos com hash no nome: cache longo

@@ -32,18 +32,21 @@ Para subir tudo junto (Postgres + backend + frontend), use o `docker-compose.yml
 
 | Rota | Tela |
 |---|---|
-| `/` | criar sala ou entrar com código |
+| `/` | escolher o quiz e criar sala, ou entrar com código |
+| `/perguntas` | lista de quizzes e criação de um quiz novo (com senha) |
+| `/perguntas/ID` | editor de perguntas do quiz |
 | `/apresentador/CODIGO` | tela do apresentador (abre só no navegador que criou a sala) |
 | `/jogar/CODIGO` | tela do jogador (link e QR code mostrados na sala) |
 
 ## Estrutura
 
 ```
-src/pages/              Home, HostPage (apresentador), PlayerPage (jogador)
+src/pages/              Home, HostPage (apresentador), PlayerPage (jogador), QuizzesPage e QuizEditorPage
+src/components/editor/  editor de perguntas: cartão da pergunta, envio de imagem, senha do quiz
 src/components/host/    telas do apresentador: sala de espera, etapas da pergunta, controles, final
 src/components/player/  telas do jogador: entrada, etapas da pergunta, resultado, final
 src/components/         peças comuns: alternativas, cronômetro, revelação, ranking, pódio, estatísticas
-src/hooks/              useGame (WebSocket com reconexão automática) e useHostSounds
+src/hooks/              useGame (WebSocket com reconexão automática), useHostSounds e useStartRoom
 src/lib/                API, sons (Web Audio, sem arquivos de áudio), formatação, cores das letras
 nginx/                  configuração do nginx da imagem Docker
 ```

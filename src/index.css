@@ -1181,3 +1181,248 @@ select option {
     overflow: visible;
   }
 }
+
+/* ---------- Editor de perguntas ---------- */
+.link {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 700;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 18px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.page.narrow {
+  max-width: 460px;
+}
+.page-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.page-top h1 {
+  font-size: 2.2rem;
+}
+.card.wide {
+  max-width: none;
+}
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.checkbox input,
+.q-correct input {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  accent-color: var(--green);
+}
+.ok {
+  color: var(--green);
+  font-weight: 700;
+}
+.unlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.unlock.compact {
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+.quiz-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.quiz-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.quiz-item:hover {
+  border-color: var(--gold);
+}
+.quiz-name {
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: transparent;
+  border-color: transparent;
+  padding: 6px 10px;
+}
+.quiz-name:hover:not(:disabled) {
+  border-color: var(--line);
+}
+.banner {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 210, 63, 0.12);
+  border: 1px solid rgba(255, 210, 63, 0.4);
+}
+.banner a {
+  color: var(--gold);
+}
+.q-list {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.q-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.q-head,
+.q-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.q-foot {
+  gap: 20px;
+}
+.q-card textarea {
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  resize: vertical;
+  outline: none;
+}
+.q-card textarea:focus {
+  border-color: var(--gold);
+}
+.q-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.q-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: rgba(0, 0, 0, 0.15);
+}
+.q-option.correct {
+  border-color: var(--green);
+}
+.q-option-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.q-correct {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.field.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.field.inline select {
+  width: auto;
+}
+.image-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.media.thumb {
+  height: 64px;
+  width: auto;
+  max-width: 120px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+.btn-mini {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-mini:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn-mini.danger {
+  color: #ffb4b4;
+  border-color: rgba(239, 68, 68, 0.5);
+}
+.add-q {
+  border-style: dashed;
+}
+.editor-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px max(18px, calc((100vw - 884px) / 2));
+  background: rgba(20, 11, 46, 0.92);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.editor-start {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.editor-start .field {
+  width: 200px;
+}
+.danger-zone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}

@@ -1,29 +1,33 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { api, storage } from '@/lib/api'
-import { unlockAudio } from '@/lib/sound'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ReadingTimeSelect } from '@/components/editor/ReadingTimeSelect'
+import { UnlockForm } from '@/components/editor/UnlockForm'
+import { useStartRoom } from '@/hooks/useStartRoom'
+import { storage } from '@/lib/api'
+import { canUse, quizApi, type QuizSummary } from '@/lib/quizzes'
 
 export function Home() {
   const nav = useNavigate()
   const [code, setCode] = useState('')
   const [reading, setReading] = useState(5)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [quizzes, setQuizzes] = useState<QuizSummary[]>([])
+  const [quizId, setQuizId] = useState('')
+  const [unlocked, setUnlocked] = useState<string[]>([])
+  const room = useStartRoom()
 
-  const create = async () => {
-    unlockAudio()
-    setBusy(true)
-    setError('')
-    try {
-      const r = await api<{ code: string; hostToken: string }>('/api/rooms', { readingSecs: reading })
-      storage.setHostToken(r.code, r.hostToken)
-      nav(`/apresentador/${r.code}`)
-    } catch (e) {
-      setError((e as Error).message)
-    } finally {
-      setBusy(false)
-    }
-  }
+  useEffect(() => {
+    quizApi
+      .list()
+      .then((list) => {
+        setQuizzes(list)
+        const last = storage.lastQuiz()
+        setQuizId(list.some((q) => q.id === last) ? last! : (list[0]?.id ?? ''))
+      })
+      .catch(() => setQuizzes([]))
+  }, [])
+
+  const quiz = quizzes.find((q) => q.id === quizId)
+  const locked = quiz !== undefined && !canUse(quiz) && !unlocked.includes(quiz.id)
 
   const join = (e: React.FormEvent) => {
     e.preventDefault()
@@ -57,19 +61,28 @@ export function Home() {
           <h2>Vou apresentar</h2>
           <p>Cria a sala e mostra o código e o QR code para os jogadores.</p>
           <label className="field">
-            Tempo de leitura antes das alternativas
-            <select value={reading} onChange={(e) => setReading(Number(e.target.value))}>
-              {[0, 3, 5, 7, 10].map((s) => (
-                <option key={s} value={s}>
-                  {s} segundos
+            Quiz
+            <select value={quizId} onChange={(e) => setQuizId(e.target.value)}>
+              {quizzes.map((q) => (
+                <option key={q.id} value={q.id}>
+                  {q.name} ({q.questions} {q.questions === 1 ? 'pergunta' : 'perguntas'})
                 </option>
               ))}
             </select>
           </label>
-          <button className="btn secondary" onClick={create} disabled={busy}>
-            {busy ? 'Criando…' : 'Criar sala'}
+          {locked && <UnlockForm compact quizId={quizId} onUnlocked={() => setUnlocked((ids) => [...ids, quizId])} />}
+          <ReadingTimeSelect value={reading} onChange={setReading} />
+          <button
+            className="btn secondary"
+            onClick={() => room.start(quizId, reading)}
+            disabled={room.busy || !quiz || locked}
+          >
+            {room.busy ? 'Criando…' : 'Criar sala'}
           </button>
-          {error && <p className="error">{error}</p>}
+          {room.error && <p className="error">{room.error}</p>}
+          <Link className="link" to="/perguntas">
+            Criar ou editar perguntas →
+          </Link>
         </div>
       </div>
     </div>
