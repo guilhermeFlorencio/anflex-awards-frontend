@@ -1,8 +1,25 @@
 :root {
   --bg: #020c1c;
   --bg2: #06264a;
-  --panel: rgba(54, 140, 220, 0.09);
-  --panel-solid: rgba(4, 26, 52, 0.78);
+  /* Liquid glass: vidro translúcido que desfoca e satura o oceano atrás. */
+  --panel: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(255, 255, 255, 0.05) 38%,
+    rgba(255, 255, 255, 0.02) 62%,
+    rgba(160, 220, 255, 0.09) 100%
+  );
+  --panel-solid: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(200, 235, 255, 0.05) 30%,
+    rgba(4, 26, 52, 0.3) 70%,
+    rgba(120, 200, 255, 0.1) 100%
+  );
+  --glass-filter: blur(20px) saturate(150%) brightness(1.05);
+  --glass-edge:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    inset 1px 0 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 8, 24, 0.35);
   --line: rgba(120, 200, 255, 0.2);
   --text: #eef8ff;
   --muted: rgba(200, 228, 255, 0.68);
@@ -408,7 +425,6 @@ select option {
   gap: 14px;
   flex: 1 1 300px;
   max-width: 420px;
-  backdrop-filter: blur(6px);
 }
 .card p {
   margin: 0;
@@ -1628,4 +1644,61 @@ input,
 select,
 .q-card textarea {
   border-radius: 6px;
+}
+
+/* ---------- Liquid glass ---------- */
+.card,
+.q-card,
+.quiz-item,
+.pill,
+.btn.ghost,
+.btn-ghost,
+.btn-mini,
+.tab,
+.lobby-players li,
+.ranking li,
+.round-result li,
+.stat,
+.editor-bar {
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge);
+}
+.editor-bar {
+  background: linear-gradient(180deg, rgba(120, 200, 255, 0.12), rgba(2, 12, 28, 0.55));
+}
+/* Reflexo que passa pelo vidro dos botões principais. */
+.btn.primary,
+.btn.secondary {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(0, 40, 80, 0.18),
+    0 8px 24px rgba(54, 201, 255, 0.25);
+}
+.btn.primary::after,
+.btn.secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: glass-sheen 5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes glass-sheen {
+  0%,
+  70% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn.primary::after,
+  .btn.secondary::after {
+    animation: none;
+  }
 }
